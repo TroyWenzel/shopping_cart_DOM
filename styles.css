@@ -1,0 +1,240 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif; 
+    background-color: #f0f0f0;      /* Light gray background */
+    padding: 20px;                  /* Space around edges */
+}
+
+.shopping-list {
+    max-width: 600px;               /* Don't get too wide */
+    margin: 0 auto;                 /* Center it on page */
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;            /* Rounded corners */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Light shadow */
+}
+
+h1 {
+    color: #333;                    /* Dark gray color */
+    text-align: center;             /* Center the text */
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee; /* Line under the title */
+}
+
+.add-item-form {
+    display: flex;                  /* Put input and button side by side */
+    margin-bottom: 20px;
+}
+
+#item-input {
+    flex: 1;                        /* Take up most of the space */
+    padding: 10px;
+    border: 2px solid #ddd;         /* Light gray border */
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#item-input:focus {
+    outline: none;                  /* Remove default blue outline */
+    border-color: #4CAF50;          /* Green border when active */
+}
+
+#add-btn {
+    background-color: #4CAF50;      /* Green color */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-left: 10px;
+    border-radius: 5px;
+    cursor: pointer;                /* Show hand cursor on hover */
+    font-size: 16px;
+}
+
+#add-btn:hover {
+    background-color: #45a049;      /* Darker green */
+}
+
+#shopping-list {
+    list-style-type: none;          /* Remove bullet points */
+    margin-bottom: 20px;
+}
+
+.list-item {
+    display: flex;                  /* Put text and buttons in a row */
+    justify-content: space-between; /* Spread them apart */
+    align-items: center;            /* Center vertically */
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;      /* Very light gray */
+    border-left: 4px solid #4CAF50; /* Green left border */
+    border-radius: 5px;
+}
+
+.list-item.completed {
+    background-color: #e8f5e9;      /* Light green background */
+    border-left-color: #8BC34A;     /* Light green border */
+}
+
+.item-text {
+    flex: 1;                        /* Take up available space */
+    font-size: 16px;
+    color: #333;
+}
+
+.list-item.completed .item-text {
+    text-decoration: line-through;  /* Draw line through text */
+    color: #888;                    /* Gray color */
+}
+
+.item-controls {
+    display: flex;
+    gap: 10px;                      /* Space between buttons */
+}
+
+.cart-btn, .delete-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.cart-btn {
+    background-color: #2196F3;      /* Blue color */
+    color: white;
+}
+
+.cart-btn.completed {
+    background-color: #4CAF50;      /* Green color */
+}
+
+.delete-btn {
+    background-color: #f44336;      /* Red color */
+    color: white;
+}
+
+.cart-btn:hover, .delete-btn:hover {
+    opacity: 0.9;                   /* Slightly see-through */
+}
+
+.cart-summary {
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+}
+
+.summary-stats {
+    display: flex;                  /* Put stats side by side */
+    justify-content: space-between; /* Evenly space them */
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.summary-stats p {
+    flex: 1;                        /* Each takes equal space */
+}
+
+.summary-stats p {
+    color: #666;
+    font-size: 14px;
+}
+
+.summary-stats span {
+    display: block;                 /* Put on its own line */
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 5px;
+}
+
+#remaining-count {
+    color: #4CAF50;
+}
+
+.summary-actions {
+    display: flex;
+    gap: 10px;
+}
+
+#clear-completed, #clear-all {
+    flex: 1;                        /* Take equal space */
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#clear-completed {
+    background-color: #FF9800;      /* Orange color */
+    color: white;
+}
+
+#clear-all {
+    background-color: #f44336;      /* Red color */
+    color: white;
+}
+
+#clear-completed:hover {
+    background-color: #F57C00;      /* Darker orange */
+}
+
+#clear-all:hover {
+    background-color: #d32f2f;      /* Darker red */
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.empty-state p {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+   /* Stack input and button */
+    .add-item-form {
+        flex-direction: column;
+    }
+    
+    #add-btn {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    
+    /* Stack item content */
+    .list-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .item-controls {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    /* Stack stats */
+    .summary-stats {
+        flex-direction: column;
+    }
+    
+    .summary-stats p {
+        margin-bottom: 15px;
+    }
+    
+    /* Stack action buttons */
+    .summary-actions {
+        flex-direction: column;
+    }
+
+    
+}

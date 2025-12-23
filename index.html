@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="shopping_list.js" defer></script>
+</head>
+<body>
+    <div class="shopping-list">
+        <h1>Shopping List</h1>
+        
+        <div class="add-item-form">
+            <input 
+                type="text" 
+                id="item-input" 
+                placeholder="Enter grocery item..." 
+                class="item-input">
+            
+            <button id="add-btn" class="button">Add Item</button>
+        </div>
+        
+        <ul id="shopping-list"></ul>
+        
+        <div class="cart-summary">
+            <div class="summary-stats">>
+                <p>Total Items: <span id="total-count">0</span></p>
+                <p>In Cart: <span id="completed-count">0</span></p>
+                <p>Remaining: <span id="remaining-count">0</span></p>
+            </div>
+            
+            <div class="summary-actions">
+                <button id="clear-completed" class="button secondary">Clear Completed</button>
+                <button id="clear-all" class="button danger">Clear All</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
